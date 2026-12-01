@@ -1,5 +1,8 @@
 # KrakenD version migration
-This application migrates existing KrakenD configurations from one major version to another (e.g: 1.x to 2.0).
+This application migrates existing KrakenD configurations from 0.x or 1.x to the 2.x syntax.
+
+> [!NOTE]
+> This is the **legacy** migration tool. It doesn't migrate to KrakenD 3.0. To upgrade from 2.x to 3.0, follow [Upgrading from 2.x to 3.0](https://www.krakend.io/docs/configuration/migrating/#upgrading-from-2x-to-30) in the documentation.
 
 The application **overwrites** the target files with the resulting new configuration. Therefore, you should keep your configuration files under a git tree to review or revert changes quickly.
 
@@ -10,7 +13,7 @@ You can migrate KrakenD configurations with thousands of files/templates in seco
 Make sure to review the changes after the migration.
 
 ## Usage
-[Download the binary for your platform](https://github.com/devopsfaith/krakend-config-migrator/releases) or build the source code (see below). From the folder where the binary is, execute it:
+[Download the binary for your platform](https://github.com/krakend/krakend-config-migrator/releases) or build the source code (see below). From the folder where the binary is, execute it:
 
     $ ./krakend-config-migrator -h
     Usage of ./krakend-config-migrator:
@@ -31,7 +34,7 @@ If your KrakenD configuration is split into multiple repositories, you can pass 
 
     $ ./krakend-config-migrator folder1/ folder2/ folder3/
 
-After execution, your krakend configuration files, templates, and subtemplates should be migrated to the latest version.
+After execution, your krakend configuration files, templates, and subtemplates should be migrated to the 2.x syntax.
 
 ### YAML and other formats
 The tool works, too, if you want to change the version to YAML, TOML, or other formats (even documentation `.md`). To do that, pass the pattern you'd like to use `-p "*.yml,*.md"`.
@@ -43,7 +46,7 @@ If you need to make modifications to this migration tool:
 
 1- Clone the repo
 
-    git clone git@github.com:devopsfaith/krakend-config-migrator.git
+    git clone git@github.com:krakend/krakend-config-migrator.git
 
 2- Modify it and build it:
 
